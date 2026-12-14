@@ -1,0 +1,33 @@
+{
+    "title": "Analisis & Prediksi Kelulusan Mahasiswa",
+    "subtitle": "Dashboard analitik dataset dan evaluasi model machine learning",
+    "algorithm": "Random Forest",
+    "dataset_source": "Kaggle",
+    "evaluation_note": "20.000 data testing (berdasarkan classification report)",
+    "label0": "Kelas 0",
+    "label1": "Kelas 1",
+    "method": "Metode pemisahan train/test belum dikonfirmasi",
+    "accuracy": 0.4941,
+    "precision": 0.4941,
+    "recall": 0.4941,
+    "f1": 0.4938,
+    "auc": 0.4951,
+    "logloss": 0.7092,
+    "matrix": [
+        [
+            5194,
+            4814
+        ],
+        [
+            5303,
+            4689
+        ]
+    ],
+    "support0": 10008,
+    "support1": 9992,
+    "insight1": "Akurasi sebesar 49,41% berada di sekitar baseline acak untuk kelas yang relatif berimbang. Model belum menunjukkan performa prediksi yang dapat diandalkan.",
+    "insight2": "Nilai ROC-AUC 0,4951 mendekati 0,50, sehingga kemampuan model membedakan dua kelas hampir setara dengan tebakan acak pada data uji ini.",
+    "insight3": "Korelasi linear antara fitur numerik dan target sangat lemah pada dataset ini. Namun korelasi linear rendah saja tidak membuktikan bahwa target dibuat secara acak.",
+    "conclusion": "Pada pengujian terhadap 20.000 sampel, performa model masih rendah. Hasil ini menunjukkan bahwa model dan data saat ini belum mendukung prediksi kelulusan yang andal. Penelusuran sumber dataset, kualitas label, rekayasa fitur, dan validasi pengujian diperlukan sebelum model digunakan untuk keputusan nyata.",
+    "updated_at": "2026-10-26"
+}

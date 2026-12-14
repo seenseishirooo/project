@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syahrul Gunawan — Portofolio</title>
+  <meta
+    name="description"
+    content="Personal Digital CV dan Portfolio Syahrul Gunawan — Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang, Application Engineer Intern PT Rohde &amp; Schwarz Indonesia, IoT &amp; Software Developer."
+  />
+  <meta
+    name="keywords"
+    content="Syahrul Gunawan, Teknik Telekomunikasi, Application Engineer, Radio Frequency, IoT, AIoT, Python, CCNA, BNSP, Portfolio Digital CV"
+  />
+  <meta name="author" content="Syahrul Gunawan" />
+  <meta name="theme-color" content="#0A192F" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Syahrul Gunawan — Telecommunication &amp; Application Engineer" />
+  <meta
+    property="og:description"
+    content="Menggabungkan rekayasa telekomunikasi/RF, integrasi instrumen pengukuran, AIoT, dan pengembangan perangkat lunak modern."
+  />
+  <meta property="og:locale" content="id_ID" />
+  <!-- TODO: ISI URL_WEBSITE_VERCEL DAN OG_IMAGE JIKA SUDAH DEPLOY -->
+  <!-- <meta property="og:url" content="https://username-cv.vercel.app" /> -->
+  <!-- <meta property="og:image" content="assets/profile.jpg" /> -->
+
+  <!-- Favicon RF & Signal Emblem -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link
+    rel="alternate icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%23D4AF37'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%230A192F' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M18 19a20 20 0 0 1 28 0' fill='none' stroke='%2338BDF8' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M23 25a13 13 0 0 1 18 0' fill='none' stroke='%23D4AF37' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M12 40h10l5-10 6 18 5-13 4 5h10' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='29' r='3.4' fill='%23F8FAFC' stroke='%2338BDF8' stroke-width='1.5'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=20261214" />
+</head>
+<body>
+  <!-- Skip Link untuk Aksesibilitas Keyboard -->
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- Indikator Progres Scroll -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Latar Dekoratif & Kanvas IT/Telekomunikasi -->
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <canvas class="bg-canvas" id="techBgCanvas"></canvas>
+    <div class="bg-glow bg-glow--cyan"></div>
+    <div class="bg-glow bg-glow--gold"></div>
+  </div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="#hero" class="brand" aria-label="Beranda Syahrul Gunawan">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" class="brand__emblem">
+            <defs>
+              <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#D4AF37" />
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#0A192F" stroke="url(#brandGrad)" stroke-width="1.8" />
+            <path d="M12.5 13.5a13.5 13.5 0 0 1 19 0" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+            <path d="M16 17.5a8.5 8.5 0 0 1 12 0" stroke="#D4AF37" stroke-width="1.7" stroke-linecap="round" />
+            <path d="M8.5 28.5h6.5l3.2-6.5 4 11.5 3.5-8.5 2.8 3.5h7" stroke="url(#brandGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="22" cy="20.5" r="2.2" fill="#F8FAFC" stroke="#38BDF8" stroke-width="1.2" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Syahrul Gunawan</span>
+          <span class="brand__sub">RF &amp; Software Eng.</span>
+        </span>
+      </a>
+
+      <div class="rf-telemetry" id="scrollTelemetry" aria-hidden="true">
+        <span class="rf-telemetry__bars">
+          <span class="rf-bar"></span>
+          <span class="rf-bar"></span>
+          <span class="rf-bar"></span>
+          <span class="rf-bar"></span>
+        </span>
+        <span class="rf-telemetry__label mono" id="telemetryChannel">CH-00 // PROFILE</span>
+      </div>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+          <li><a href="#experience" class="nav-link" data-nav="experience">Experience</a></li>
+          <li><a href="#education" class="nav-link" data-nav="education">Education</a></li>
+          <li><a href="#skills" class="nav-link" data-nav="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-nav="projects">Projects</a></li>
+          <li><a href="#certificates" class="nav-link" data-nav="certificates">Certificates</a></li>
+          <li><a href="#contact" class="nav-link nav-link--cta" data-nav="contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content">
+    <!-- ========== HERO / PROFILE ========== -->
+    <section class="hero section" id="hero" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div class="hero__content" data-reveal>
+          <div class="hero__eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono" id="heroSyncLabel">D4 Teknik Telekomunikasi • Polines</span>
+            <span class="eyebrow-signal" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <!-- Catatan: Nama diambil dari CV terlampir. Ubah jika diperlukan. -->
+          <h1 class="hero__title" id="heroTitle">
+            Syahrul <span class="text-gradient">Gunawan</span>
+          </h1>
+
+          <p class="hero__role">
+            Telecommunication &amp; Application Engineer <span class="divider-pipe" aria-hidden="true">|</span>
+            <span class="text-accent">IoT &amp; Software Developer</span>
+          </p>
+
+          <p class="hero__subtitle">
+            Menjembatani rekayasa <strong>Radio Frequency (RF) &amp; Jaringan Telekomunikasi</strong>
+            dengan <strong>Pengembangan Perangkat Lunak</strong> — membangun antarmuka integrasi
+            instrumen pengukuran, sistem AIoT, hingga aplikasi web yang presisi dan andal.
+          </p>
+
+          <div class="hero__actions">
+            <a
+              href="assets/CV-Syahrul-Gunawan.pdf"
+              class="btn btn--primary"
+              id="downloadCvBtn"
+              download="CV-Syahrul-Gunawan.pdf"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Unduh CV (PDF)</span>
+            </a>
+
+            <a href="#projects" class="btn btn--outline">
+              <span>Lihat Proyek</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__socials" aria-label="Tautan Media Sosial dan Kontak">
+            <a
+              href="https://www.linkedin.com/in/syahrul-gunawann"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="LinkedIn Syahrul Gunawan"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- TODO: ISI LINK_GITHUB dengan URL profil GitHub Anda, misal https://github.com/username -->
+            <a
+              href="#contact"
+              class="social-pill"
+              data-todo-link="GitHub"
+              aria-label="GitHub Syahrul Gunawan (perlu diisi URL)"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="mailto:syahrulg1011@gmail.com"
+              class="social-pill"
+              aria-label="Kirim email ke syahrulg1011@gmail.com"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>syahrulg1011@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero__visual" data-reveal aria-label="Foto Profil dan Ringkasan Teknis">
+          <div class="profile-frame">
+            <div class="profile-frame__corner profile-frame__corner--tl" aria-hidden="true"></div>
+            <div class="profile-frame__corner profile-frame__corner--br" aria-hidden="true"></div>
+
+            <div class="profile-frame__inner" id="profileFrameInner">
+              <img
+                src="assets/profile.jpeg"
+                alt="Foto profil profesional Syahrul Gunawan, Mahasiswa Teknik Telekomunikasi dan Application Engineer"
+                class="profile-frame__img"
+                width="360"
+                height="430"
+                onerror="this.onerror=null;this.src='assets/profile-placeholder.svg';"
+              />
+              <div class="profile-scanline" aria-hidden="true"></div>
+
+              <div class="profile-frame__badge glass-card">
+                <span class="mono badge-label">CERTIFIED</span>
+                <span class="badge-value">BNSP RF • BNSP Software • CCNA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__telemetry glass-card" aria-label="Ringkasan Profil Singkat">
+            <div class="telemetry-item">
+              <span class="telemetry-item__label mono">Role Focus</span>
+              <span class="telemetry-item__value">Application &amp; Software Engineer</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item__label mono">Base</span>
+              <span class="telemetry-item__value">Semarang, Indonesia</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item__label mono">Cross-Sector</span>
+              <span class="telemetry-item__value">Gov • Mil • Ind • Edu</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ME ========== -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">01 // PROFIL SINGKAT</span>
+          <h2 class="section-title" id="aboutHeading">About Me</h2>
+          <p class="section-subtitle">
+            Perpaduan keahlian perangkat keras telekomunikasi, jaringan komputer, dan rekayasa perangkat lunak.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-main" data-reveal="slide-right">
+            <p class="about-lead">
+              Mahasiswa <strong>D4 Teknik Telekomunikasi (Politeknik Negeri Semarang)</strong> dengan latar
+              belakang <strong>Rekayasa Perangkat Lunak (SMK Negeri 3 Kendal)</strong> dan pengalaman praktis
+              sebagai <em>Application Engineer Intern</em> di <strong>PT Rohde &amp; Schwarz Indonesia</strong>.
+            </p>
+            <p class="about-body">
+              Berpengalaman dalam menangani <em>on-site technical support</em> lintas sektor
+              (Pemerintahan, Militer, Industri, Pendidikan) serta membangun aplikasi <em>interface</em>
+              integrasi instrumen pengukuran untuk meningkatkan efisiensi pengujian. Tersertifikasi
+              <strong>BNSP Radio Frequency Engineer</strong>, <strong>BNSP Pengembangan Perangkat Lunak</strong>,
+              dan <strong>CCNA</strong>, dengan minat kuat pada solusi berbasis Python, IoT/AIoT, serta
+              otomasi sistem jaringan telekomunikasi.
+            </p>
+
+            <div class="about-traits" aria-label="Karakter dan Fokus Karier">
+              <span class="trait-chip mono">Problem-Solver Lapangan</span>
+              <span class="trait-chip mono">Kolaboratif &amp; Adaptif</span>
+              <span class="trait-chip mono">Instrument Automation</span>
+              <span class="trait-chip mono">RF &amp; Software Hybrid</span>
+            </div>
+          </article>
+
+          <div class="about-highlights" data-reveal="slide-left">
+            <article class="glass-card highlight-card">
+              <div class="highlight-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12h4l3-9 4 18 3-9h6" />
+                </svg>
+              </div>
+              <h3 class="highlight-card__title">RF &amp; Instrument Integration</h3>
+              <p class="highlight-card__desc">
+                Merancang antarmuka desktop untuk menghubungkan instrumen pengukuran presisi langsung ke PC.
+              </p>
+            </article>
+
+            <article class="glass-card highlight-card">
+              <div class="highlight-card__icon highlight-card__icon--gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <h3 class="highlight-card__title">Cross-Sector Field Support</h3>
+              <p class="highlight-card__desc">
+                Penanganan studi kasus teknis dan kunjungan lapangan untuk instansi Pemerintahan, Militer, Industri, dan Pendidikan.
+              </p>
+            </article>
+
+            <article class="glass-card highlight-card">
+              <div class="highlight-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 class="highlight-card__title">Tersertifikasi Nasional &amp; Global</h3>
+              <p class="highlight-card__desc">
+                Memegang sertifikasi BNSP RF Engineer, BNSP Software Development, serta dua modul Cisco CCNA.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE (TIMELINE) ========== -->
+    <section class="section" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">02 // PENGALAMAN KERJA</span>
+          <h2 class="section-title" id="experienceHeading">Experience</h2>
+          <p class="section-subtitle">
+            Rekam jejak profesional di bidang instrumentasi telekomunikasi dan pengembangan aplikasi web.
+          </p>
+        </div>
+
+        <div class="timeline" role="list">
+          <span class="timeline-progress" id="timelineProgress" aria-hidden="true"></span>
+          <article class="timeline-item" role="listitem" data-reveal="slide-left">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-marker__dot"></span>
+            </div>
+
+            <div class="glass-card timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <span class="timeline-badge mono">Internship • Application Engineering</span>
+                  <h3 class="timeline-card__role">Application Engineer (Magang)</h3>
+                  <p class="timeline-card__company">PT Rohde &amp; Schwarz Indonesia</p>
+                </div>
+                <time class="timeline-card__date mono">Februari 2026 – Juli 2026</time>
+              </div>
+
+              <ul class="timeline-list">
+                <li>
+                  Merancang dan membangun aplikasi antarmuka (<em>interface</em>) untuk mengintegrasikan instrumen
+                  pengukuran langsung ke komputer guna meningkatkan efisiensi pengujian.
+                </li>
+                <li>
+                  Menangani studi kasus teknis dan melakukan kunjungan lapangan langsung (<em>on-site support</em>)
+                  untuk klien lintas sektor (Pemerintahan, Militer, Industri, Pendidikan).
+                </li>
+                <li>
+                  Berkolaborasi dalam tim maupun mandiri dalam menyukseskan proyek teknis perusahaan serta
+                  mendalami portofolio produk Rohde &amp; Schwarz.
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag mono">Instrument Interface</span>
+                <span class="tag mono">RF &amp; Measurement</span>
+                <span class="tag mono">On-Site Support</span>
+                <span class="tag mono">Python</span>
+              </div>
+
+              <!-- Dokumentasi Magang PT Rohde & Schwarz Indonesia -->
+              <div class="doc-gallery" aria-label="Dokumentasi Magang PT Rohde &amp; Schwarz Indonesia">
+                <div class="doc-gallery__head">
+                  <span class="doc-gallery__label mono">Dokumentasi Magang // Rohde &amp; Schwarz</span>
+                  <span class="doc-gallery__hint mono">Klik foto untuk perbesar</span>
+                </div>
+                <div class="doc-gallery__grid">
+                  <button
+                    type="button"
+                    class="doc-thumb"
+                    data-lightbox-group="rohde"
+                    data-lightbox-index="0"
+                    data-lightbox-src="assets/docs/rohde-inatronics-2026.jpg"
+                    data-lightbox-title="INATRONICS 2026"
+                    data-lightbox-caption="Dokumentasi keikutsertaan bersama tim PT Rohde &amp; Schwarz Indonesia pada pameran INATRONICS 2026."
+                  >
+                    <img
+                      src="assets/docs/rohde-inatronics-2026.jpg"
+                      alt="Dokumentasi PT Rohde &amp; Schwarz Indonesia pada pameran INATRONICS 2026"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                    <span class="doc-thumb__meta">
+                      <span class="doc-thumb__title">INATRONICS 2026</span>
+                      <span class="doc-thumb__desc">Pameran teknologi &amp; instrumentasi INATRONICS 2026 bersama tim PT Rohde &amp; Schwarz Indonesia.</span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="doc-thumb"
+                    data-lightbox-group="rohde"
+                    data-lightbox-index="1"
+                    data-lightbox-src="assets/docs/rohde-automotive-safety-seminar.jpg"
+                    data-lightbox-title="Seminar: Driving the Future of Automotive Safety"
+                    data-lightbox-caption="Seminar Future-Ready Automotive Safety &amp; EMC Solutions di Balai Pengujian Laik Jalan &amp; Sertifikasi Kendaraan Bermotor."
+                  >
+                    <img
+                      src="assets/docs/rohde-automotive-safety-seminar.jpg"
+                      alt="Seminar Driving the Future of Automotive Safety &amp; EMC Solutions oleh PT Rohde &amp; Schwarz Indonesia"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                    <span class="doc-thumb__meta">
+                      <span class="doc-thumb__title">Seminar: Driving the Future of Automotive Safety</span>
+                      <span class="doc-thumb__desc">Seminar Future-Ready Automotive Safety &amp; EMC Solutions (19 Mei 2026).</span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="doc-thumb"
+                    data-lightbox-group="rohde"
+                    data-lightbox-index="2"
+                    data-lightbox-src="assets/docs/rohde-idth.jpg"
+                    data-lightbox-title="Indonesia Digital Test House"
+                    data-lightbox-caption="Dokumentasi pengujian sistem RF Rohde &amp; Schwarz di anechoic chamber Indonesia Digital Test House."
+                  >
+                    <img
+                      src="assets/docs/rohde-idth.jpg"
+                      alt="Dokumentasi pengujian sistem RF Rohde &amp; Schwarz di Indonesia Digital Test House"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                    <span class="doc-thumb__meta">
+                      <span class="doc-thumb__title">Indonesia Digital Test House</span>
+                      <span class="doc-thumb__desc">Pengujian sistem RF di fasilitas anechoic chamber Indonesia Digital Test House.</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item" role="listitem" data-reveal="slide-left">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="timeline-marker__dot timeline-marker__dot--gold"></span>
+            </div>
+
+            <div class="glass-card timeline-card">
+              <div class="timeline-card__top">
+                <div>
+                  <span class="timeline-badge timeline-badge--gold mono">Internship • Web Engineering</span>
+                  <h3 class="timeline-card__role">Web Developer (Magang)</h3>
+                  <p class="timeline-card__company">PT Desnet</p>
+                </div>
+                <time class="timeline-card__date mono">Maret 2021 – Juni 2021</time>
+              </div>
+
+              <ul class="timeline-list">
+                <li>Mengembangkan aplikasi web menggunakan framework CodeIgniter.</li>
+                <li>Mengimplementasikan pengembangan Front-End dan Back-End web secara terstruktur.</li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tag mono">CodeIgniter</span>
+                <span class="tag mono">Front-End</span>
+                <span class="tag mono">Back-End</span>
+                <span class="tag mono">HTML5 / CSS3 / JS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section class="section" id="education" aria-labelledby="educationHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">03 // LATAR BELAKANG AKADEMIK</span>
+          <h2 class="section-title" id="educationHeading">Education</h2>
+          <p class="section-subtitle">
+            Fondasi pendidikan tinggi telekomunikasi yang diperkuat oleh jurusan rekayasa perangkat lunak.
+          </p>
+        </div>
+
+        <div class="education-grid">
+          <article class="glass-card edu-card" data-reveal="slide-right">
+            <div class="edu-card__header">
+              <span class="edu-card__level mono">Sarjana Terapan (D4)</span>
+              <time class="edu-card__period mono">Agustus 2023 – Sekarang</time>
+            </div>
+            <h3 class="edu-card__degree">Diploma IV (D4) Teknik Telekomunikasi</h3>
+            <p class="edu-card__school">Politeknik Negeri Semarang</p>
+            <div class="edu-card__details">
+              <p><strong>Fokus Studi:</strong> Jaringan Komputer dan Pemrograman.</p>
+              <p>
+                <strong>Proyek Akademik:</strong> Aplikasi pemrograman Web, perancangan Antena, IoT,
+                Projek AIoT Smart Weather, dan Aplikasi Python di bidang telekomunikasi.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card edu-card" data-reveal="slide-left">
+            <div class="edu-card__header">
+              <span class="edu-card__level edu-card__level--gold mono">Sekolah Menengah Kejuruan</span>
+              <time class="edu-card__period mono">Juni 2019 – Juni 2022</time>
+            </div>
+            <h3 class="edu-card__degree">Rekayasa Perangkat Lunak (RPL)</h3>
+            <p class="edu-card__school">SMK Negeri 3 Kendal</p>
+            <div class="edu-card__details">
+              <p><strong>Keahlian Inti:</strong> Pemrograman Web, Java, C++, dan Python.</p>
+              <p>
+                Membangun dasar algoritma, struktur data, dan pengembangan aplikasi web yang menjadi fondasi
+                pengembangan software di bidang telekomunikasi.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="section" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">04 // KOMPETENSI TEKNIS</span>
+          <h2 class="section-title" id="skillsHeading">Skills &amp; Tech Stack</h2>
+          <p class="section-subtitle">
+            Keahlian lintas disiplin dari lapisan fisik Radio Frequency hingga perangkat lunak dan AI.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori keahlian" data-reveal>
+          <button type="button" class="filter-btn is-active" data-skill-filter="all" aria-pressed="true">
+            Semua Kategori
+          </button>
+          <button type="button" class="filter-btn" data-skill-filter="telecom" aria-pressed="false">
+            Telecom &amp; IoT
+          </button>
+          <button type="button" class="filter-btn" data-skill-filter="networking" aria-pressed="false">
+            Networking
+          </button>
+          <button type="button" class="filter-btn" data-skill-filter="programming" aria-pressed="false">
+            Programming &amp; Web
+          </button>
+          <button type="button" class="filter-btn" data-skill-filter="data-ai" aria-pressed="false">
+            Data &amp; AI
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <article class="glass-card skill-card" data-skill-category="telecom" data-reveal="tilt-up">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </span>
+              <div>
+                <span class="skill-card__kicker mono">RF &amp; Embedded</span>
+                <h3 class="skill-card__title">Telecommunication &amp; IoT</h3>
+              </div>
+            </div>
+            <ul class="skill-badges">
+              <li class="skill-badge mono">Radio Frequency (RF)</li>
+              <li class="skill-badge mono">Internet of Things (IoT)</li>
+              <li class="skill-badge mono">AIoT</li>
+              <li class="skill-badge mono">Antena</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card" data-skill-category="networking" data-reveal="tilt-up">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="2" width="6" height="6" rx="1" />
+                  <rect x="16" y="16" width="6" height="6" rx="1" />
+                  <rect x="2" y="16" width="6" height="6" rx="1" />
+                  <path d="M5 8v8M8 19h8M5 12h14v4" />
+                </svg>
+              </span>
+              <div>
+                <span class="skill-card__kicker mono">Infrastructure</span>
+                <h3 class="skill-card__title">Networking</h3>
+              </div>
+            </div>
+            <ul class="skill-badges">
+              <li class="skill-badge mono">Computer Networking</li>
+              <li class="skill-badge mono">Switching</li>
+              <li class="skill-badge mono">Routing</li>
+              <li class="skill-badge mono">Wireless Essentials (CCNA)</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card" data-skill-category="programming" data-reveal="tilt-up">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <div>
+                <span class="skill-card__kicker mono">Software Engineering</span>
+                <h3 class="skill-card__title">Programming &amp; Web</h3>
+              </div>
+            </div>
+            <ul class="skill-badges">
+              <li class="skill-badge mono">Python</li>
+              <li class="skill-badge mono">JavaScript</li>
+              <li class="skill-badge mono">HTML5</li>
+              <li class="skill-badge mono">CSS3</li>
+              <li class="skill-badge mono">Java</li>
+              <li class="skill-badge mono">C++</li>
+              <li class="skill-badge mono">CodeIgniter</li>
+              <li class="skill-badge mono">Instrument Interface Development</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card" data-skill-category="data-ai" data-reveal="tilt-up">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <div>
+                <span class="skill-card__kicker mono">Intelligence &amp; Analytics</span>
+                <h3 class="skill-card__title">Data &amp; AI</h3>
+              </div>
+            </div>
+            <ul class="skill-badges">
+              <li class="skill-badge mono">Artificial Intelligence Fundamentals</li>
+              <li class="skill-badge mono">Data Science</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">05 // KARYA &amp; PROYEK</span>
+          <h2 class="section-title" id="projectsHeading">Featured Projects</h2>
+          <p class="section-subtitle">
+            Proyek industri, praktikum telekomunikasi, AIoT, dan sistem informasi berbasis web.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori proyek" data-reveal>
+          <button type="button" class="filter-btn is-active" data-project-filter="all" aria-pressed="true">
+            Semua Proyek
+          </button>
+          <button type="button" class="filter-btn" data-project-filter="instrument" aria-pressed="false">
+            Instrument &amp; Telecom
+          </button>
+          <button type="button" class="filter-btn" data-project-filter="aiot" aria-pressed="false">
+            AIoT &amp; Embedded
+          </button>
+          <button type="button" class="filter-btn" data-project-filter="web" aria-pressed="false">
+            Web &amp; Full-Stack
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="glass-card project-card" data-project-category="instrument" data-reveal="tilt-up">
+            <div class="project-card__preview" aria-hidden="true">
+              <!-- TODO: Ganti SVG ini dengan <img src="assets/project-instrument.jpg" alt="..."> jika sudah memiliki screenshot proyek -->
+              <svg viewBox="0 0 400 200" class="project-svg">
+                <rect width="400" height="200" fill="#0D1F3A" />
+                <g stroke="#1E3A5F" stroke-width="1">
+                  <line x1="0" y1="50" x2="400" y2="50" />
+                  <line x1="0" y1="100" x2="400" y2="100" />
+                  <line x1="0" y1="150" x2="400" y2="150" />
+                  <line x1="100" y1="0" x2="100" y2="200" />
+                  <line x1="200" y1="0" x2="200" y2="200" />
+                  <line x1="300" y1="0" x2="300" y2="200" />
+                </g>
+                <path d="M20 120 Q 65 40, 110 120 T 200 120 T 290 70 T 380 120" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+                <path d="M20 140 Q 80 100, 140 140 T 260 110 T 380 135" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-dasharray="5 4" />
+                <rect x="18" y="16" width="128" height="24" rx="5" fill="#0A192F" stroke="#38BDF8" stroke-opacity="0.5" />
+                <text x="30" y="32" fill="#38BDF8" font-family="monospace" font-size="11">PC &lt;--&gt; INSTRUMENT</text>
+              </svg>
+              <span class="project-card__category mono">Industry Internship</span>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Instrument-to-PC Interface Application</h3>
+              <p class="project-card__desc">
+                Aplikasi desktop antarmuka untuk menghubungkan dan mengotomatisasi pengambilan data dari
+                instrumen pengukuran ke komputer (dikembangkan saat magang di PT Rohde &amp; Schwarz Indonesia).
+              </p>
+
+              <div class="tag-row">
+                <span class="tag mono">Python</span>
+                <span class="tag mono">Desktop GUI</span>
+                <span class="tag mono">Instrument Control</span>
+                <span class="tag mono">Data Acquisition</span>
+              </div>
+
+              <div class="project-docs-strip">
+                <span class="project-docs-strip__label mono">Dokumentasi Hasil (2 Foto)</span>
+                <div class="project-docs-strip__thumbs">
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="instrument-interface"
+                    aria-label="Lihat dokumentasi hasil Instrument-to-PC Interface Application"
+                  >
+                    <img
+                      src="assets/docs/project-instrument-1.jpg"
+                      alt="Dokumentasi antarmuka R&amp;S LCX Series Dashboard"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="instrument-interface"
+                    aria-label="Lihat dokumentasi hasil pengujian R&amp;S NPA701 Real-Time Monitor"
+                  >
+                    <img
+                      src="assets/docs/project-instrument-2.jpg"
+                      alt="Dokumentasi pengujian R&amp;S NPA701 Real-Time Monitor terhubung ke instrumen"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--small btn--outline"
+                  data-project-detail="instrument-interface"
+                >
+                  Detail &amp; Dokumentasi
+                </button>
+                <!-- TODO: ISI LINK_GITHUB_REPO -->
+                <a
+                  href="#contact"
+                  class="btn btn--small btn--ghost"
+                  data-todo-link="Repo Instrument-to-PC"
+                >
+                  Repository
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card project-card" data-project-category="aiot" data-reveal="tilt-up">
+            <div class="project-card__preview" aria-hidden="true">
+              <!-- TODO: Ganti SVG ini dengan <img src="assets/project-aiot.jpg" alt="..."> jika sudah memiliki screenshot proyek -->
+              <svg viewBox="0 0 400 200" class="project-svg">
+                <rect width="400" height="200" fill="#0D1F3A" />
+                <circle cx="115" cy="95" r="46" fill="none" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.6" />
+                <circle cx="115" cy="95" r="66" fill="none" stroke="#D4AF37" stroke-width="1.4" stroke-dasharray="4 4" />
+                <circle cx="115" cy="95" r="14" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="2" />
+                <rect x="210" y="42" width="160" height="112" rx="10" fill="#0A192F" stroke="#38BDF8" stroke-opacity="0.4" />
+                <text x="226" y="72" fill="#94A3B8" font-family="monospace" font-size="11">AIoT TELEMETRY</text>
+                <text x="226" y="102" fill="#F8FAFC" font-family="monospace" font-size="16" font-weight="700">28.4°C | 74%</text>
+                <rect x="226" y="118" width="124" height="8" rx="4" fill="#1E293B" />
+                <rect x="226" y="118" width="90" height="8" rx="4" fill="#38BDF8" />
+              </svg>
+              <span class="project-card__category mono">AIoT System</span>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">AIoT Smart Weather System</h3>
+              <p class="project-card__desc">
+                Sistem pemantauan cuaca cerdas berbasis integrasi <em>Artificial Intelligence</em> dan
+                <em>Internet of Things</em> untuk akuisisi parameter lingkungan secara real-time.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag mono">IoT Sensors</span>
+                <span class="tag mono">AI Fundamentals</span>
+                <span class="tag mono">Python</span>
+                <span class="tag mono">Telemetry</span>
+              </div>
+
+              <div class="project-docs-strip">
+                <span class="project-docs-strip__label mono">Dokumentasi Hasil (2 Foto)</span>
+                <div class="project-docs-strip__thumbs">
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="aiot-weather"
+                    aria-label="Lihat dokumentasi AIoT Smart Weather System"
+                  >
+                    <img
+                      src="assets/docs/project-aiot-1.jpg"
+                      alt="Dokumentasi SkySense Dashboard AIoT Smart Weather"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="aiot-weather"
+                    aria-label="Lihat dokumentasi presentasi prototipe AIoT Smart Weather"
+                  >
+                    <img
+                      src="assets/docs/project-aiot-2.jpg"
+                      alt="Dokumentasi presentasi prototipe dan sistem AIoT Smart Weather"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--small btn--outline"
+                  data-project-detail="aiot-weather"
+                >
+                  Detail &amp; Dokumentasi
+                </button>
+                <!-- TODO: ISI LINK_GITHUB_REPO -->
+                <a
+                  href="#contact"
+                  class="btn btn--small btn--ghost"
+                  data-todo-link="Repo AIoT Smart Weather"
+                >
+                  Repository
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card project-card" data-project-category="instrument" data-reveal="tilt-up">
+            <div class="project-card__preview" aria-hidden="true">
+              <!-- TODO: Ganti SVG ini dengan <img src="assets/project-antenna.jpg" alt="..."> jika sudah memiliki screenshot proyek -->
+              <svg viewBox="0 0 400 200" class="project-svg">
+                <rect width="400" height="200" fill="#0D1F3A" />
+                <g transform="translate(200,105)" stroke="#38BDF8" fill="none">
+                  <circle r="24" stroke-opacity="0.3" />
+                  <circle r="52" stroke-opacity="0.25" />
+                  <circle r="80" stroke-opacity="0.2" />
+                  <path d="M0 0 C 32 -68, 86 -36, 72 0 C 86 36, 32 68, 0 0 Z" fill="#38BDF8" fill-opacity="0.16" stroke-width="2" />
+                  <path d="M0 0 C -22 -42, -58 -22, -48 0 C -58 22, -22 42, 0 0 Z" fill="#D4AF37" fill-opacity="0.14" stroke="#D4AF37" stroke-width="1.6" />
+                </g>
+                <text x="20" y="30" fill="#D4AF37" font-family="monospace" font-size="11">RF / ANTENNA &amp; PYTHON SIM</text>
+              </svg>
+              <span class="project-card__category mono">Telecom &amp; RF</span>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Telecommunication Python Applications &amp; Antenna Project</h3>
+              <p class="project-card__desc">
+                Kumpulan aplikasi berbasis Python untuk analisis serta simulasi telekomunikasi, dipadukan
+                dengan perancangan dan pengujian sistem antena.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag mono">Python</span>
+                <span class="tag mono">Radio Frequency</span>
+                <span class="tag mono">Antenna Design</span>
+                <span class="tag mono">Simulation</span>
+              </div>
+
+              <div class="project-docs-strip">
+                <span class="project-docs-strip__label mono">Dokumentasi Hasil (2 Foto)</span>
+                <div class="project-docs-strip__thumbs">
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="telecom-antenna"
+                    aria-label="Lihat dokumentasi aplikasi Python telekomunikasi"
+                  >
+                    <img
+                      src="assets/docs/project-antenna-1.jpg"
+                      alt="Preview dokumentasi simulasi Python telekomunikasi"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="telecom-antenna"
+                    aria-label="Lihat dokumentasi perancangan dan pengukuran antena"
+                  >
+                    <img
+                      src="assets/docs/project-antenna-2.jpg"
+                      alt="Preview dokumentasi proyek antena"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--small btn--outline"
+                  data-project-detail="telecom-antenna"
+                >
+                  Detail &amp; Dokumentasi
+                </button>
+                <!-- TODO: ISI LINK_GITHUB_REPO -->
+                <a
+                  href="#contact"
+                  class="btn btn--small btn--ghost"
+                  data-todo-link="Repo Telecom Python &amp; Antenna"
+                >
+                  Repository
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="glass-card project-card" data-project-category="web" data-reveal="tilt-up">
+            <div class="project-card__preview" aria-hidden="true">
+              <!-- TODO: Ganti SVG ini dengan <img src="assets/project-web.jpg" alt="..."> jika sudah memiliki screenshot proyek -->
+              <svg viewBox="0 0 400 200" class="project-svg">
+                <rect width="400" height="200" fill="#0D1F3A" />
+                <rect x="34" y="26" width="332" height="148" rx="10" fill="#0A192F" stroke="#38BDF8" stroke-opacity="0.4" />
+                <rect x="34" y="26" width="332" height="24" rx="10" fill="#172A45" />
+                <circle cx="52" cy="38" r="4" fill="#F87171" />
+                <circle cx="66" cy="38" r="4" fill="#D4AF37" />
+                <circle cx="80" cy="38" r="4" fill="#34D399" />
+                <rect x="52" y="66" width="90" height="90" rx="6" fill="#112240" />
+                <rect x="156" y="66" width="190" height="36" rx="6" fill="#112240" stroke="#38BDF8" stroke-opacity="0.25" />
+                <rect x="156" y="114" width="90" height="42" rx="6" fill="#112240" />
+                <rect x="256" y="114" width="90" height="42" rx="6" fill="#112240" />
+                <text x="168" y="88" fill="#38BDF8" font-family="monospace" font-size="11">LARAVEL &amp; FULL-STACK</text>
+              </svg>
+              <span class="project-card__category mono">Full-Stack Web</span>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title">Web Applications (Laravel &amp; Full-Stack)</h3>
+              <p class="project-card__desc">
+                Pengembangan aplikasi web interaktif dan dashboard analitik menggunakan framework Laravel,
+                HTML5, CSS3, dan JavaScript yang mencakup sisi Front-End hingga Back-End.
+              </p>
+
+              <div class="tag-row">
+                <span class="tag mono">Laravel</span>
+                <span class="tag mono">HTML5</span>
+                <span class="tag mono">CSS3</span>
+                <span class="tag mono">JavaScript</span>
+              </div>
+
+              <div class="project-docs-strip">
+                <span class="project-docs-strip__label mono">Dokumentasi Hasil (2 Foto)</span>
+                <div class="project-docs-strip__thumbs">
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="web-laravel"
+                    aria-label="Lihat dokumentasi web R&amp;S Spinner Wheels"
+                  >
+                    <img
+                      src="assets/docs/project-web-1.jpg"
+                      alt="Dokumentasi aplikasi web R&amp;S Spinner Wheels"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    class="mini-doc-btn"
+                    data-project-detail="web-laravel"
+                    aria-label="Lihat dokumentasi dashboard Laravel GraduateIQ Academic Analytics"
+                  >
+                    <img
+                      src="assets/docs/project-web-2.jpg"
+                      alt="Dokumentasi dashboard Laravel GraduateIQ Academic Analytics"
+                      loading="lazy"
+                      onerror="this.onerror=null;this.src='assets/docs/doc-placeholder.svg';"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--small btn--outline"
+                  data-project-detail="web-laravel"
+                >
+                  Detail &amp; Dokumentasi
+                </button>
+                <!-- TODO: ISI LINK_GITHUB_REPO -->
+                <a
+                  href="#contact"
+                  class="btn btn--small btn--ghost"
+                  data-todo-link="Repo Web Applications"
+                >
+                  Repository
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CERTIFICATES & ACHIEVEMENTS ========== -->
+    <section class="section" id="certificates" aria-labelledby="certificatesHeading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono">06 // SERTIFIKASI &amp; PRESTASI</span>
+          <h2 class="section-title" id="certificatesHeading">Certificates &amp; Achievements</h2>
+          <p class="section-subtitle">
+            Validasi kompetensi profesional nasional, internasional, serta rekam jejak kompetisi ilmiah.
+          </p>
+        </div>
+
+        <div class="cert-layout">
+          <div class="cert-group" data-reveal>
+            <h3 class="cert-group__heading">
+              <span class="mono text-accent">01.</span> Sertifikasi Kompetensi
+            </h3>
+            <div class="cert-list">
+              <article class="glass-card cert-card">
+                <span class="cert-card__issuer mono">BNSP • Nasional</span>
+                <h4 class="cert-card__title">Sertifikat Kompetensi BNSP — Radio Frequency Engineer</h4>
+              </article>
+
+              <article class="glass-card cert-card">
+                <span class="cert-card__issuer mono">BNSP • Nasional</span>
+                <h4 class="cert-card__title">Sertifikat Kompetensi BNSP — Pengembangan Perangkat Lunak</h4>
+              </article>
+
+              <article class="glass-card cert-card">
+                <span class="cert-card__issuer mono">Cisco Networking Academy</span>
+                <h4 class="cert-card__title">Cisco Certified Network Associate (CCNA): Introduction to Networks</h4>
+              </article>
+
+              <article class="glass-card cert-card">
+                <span class="cert-card__issuer mono">Cisco Networking Academy</span>
+                <h4 class="cert-card__title">
+                  Cisco Certified Network Associate (CCNA): Switching, Routing, and Wireless Essentials
+                </h4>
+              </article>
+            </div>
+          </div>
+
+          <div class="cert-group" data-reveal>
+            <h3 class="cert-group__heading">
+              <span class="mono text-gold">02.</span> Pencapaian &amp; Kompetisi
+            </h3>
+            <div class="cert-list">
+              <article class="glass-card cert-card cert-card--gold">
+                <span class="cert-card__issuer cert-card__issuer--gold mono">Penghargaan Nasional</span>
+                <h4 class="cert-card__title">Silver Medalist — Essay Nasional FIM 3 Bidang Teknologi</h4>
+                <p class="cert-card__note">
+                  Meraih medali perak kategori esai teknologi tingkat nasional pada ajang Forum Indonesia Muda (FIM 3) di Malang.
+                </p>
+              </article>
+
+              <article class="glass-card cert-card cert-card--gold">
+                <span class="cert-card__issuer cert-card__issuer--gold mono">Kompetisi Analitik</span>
+                <h4 class="cert-card__title">Data Science Competition Enthusiast</h4>
+                <p class="cert-card__note">
+                  Aktif mengeksplorasi pemodelan data, analisis prediktif, dan penerapan Python dalam kompetisi Data Science.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="glass-card contact-wrapper" data-reveal>
+          <div class="contact-intro">
+            <span class="section-index mono">07 // KOLABORASI &amp; KONTAK</span>
+            <h2 class="section-title" id="contactHeading">Mari Terhubung &amp; Berkolaborasi</h2>
+            <p class="contact-desc">
+              Terbuka untuk diskusi proyek <strong>Telekomunikasi / RF</strong>,
+              <strong>Integrasi Instrumen</strong>, <strong>AIoT</strong>, maupun peluang karier dan
+              pengembangan perangkat lunak.
+            </p>
+
+            <div class="contact-cta-group">
+              <a href="mailto:syahrulg1011@gmail.com" class="btn btn--primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Kirim Email</span>
+              </a>
+
+              <button
+                type="button"
+                class="btn btn--outline"
+                id="copyEmailBtn"
+                data-email="syahrulg1011@gmail.com"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Salin Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-item__label mono">Email</span>
+              <a href="mailto:syahrulg1011@gmail.com" class="contact-item__value">
+                syahrulg1011@gmail.com
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label mono">LinkedIn</span>
+              <a
+                href="https://www.linkedin.com/in/syahrul-gunawann"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-item__value"
+              >
+                linkedin.com/in/syahrul-gunawann
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label mono">GitHub</span>
+              <!-- TODO: ISI LINK_GITHUB dengan URL GitHub Anda -->
+              <a
+                href="#contact"
+                class="contact-item__value"
+                data-todo-link="GitHub Profile"
+              >
+                <!-- TODO: ISI USERNAME GITHUB -->
+                github.com/[TODO: ISI_USERNAME]
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label mono">Lokasi</span>
+              <span class="contact-item__value">Semarang, Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">
+        &copy; <span id="currentYear">2026</span> <strong>Syahrul Gunawan</strong>. Personal Digital CV &amp; Portfolio.
+      </p>
+      <div class="footer__meta">
+        <span class="mono">HTML5 • CSS3 • ES6+</span>
+        <a href="#top" class="back-to-top" aria-label="Kembali ke atas halaman">
+          <span>Kembali ke atas</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    class="modal"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog glass-card" role="document">
+      <button
+        type="button"
+        class="modal__close"
+        id="modalCloseBtn"
+        aria-label="Tutup detail proyek"
+        data-modal-close
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <span class="modal__kicker mono" id="modalCategory">Kategori</span>
+      <h3 class="modal__title" id="modalTitle">Judul Proyek</h3>
+      <p class="modal__desc" id="modalDescription"></p>
+
+      <div class="modal__section">
+        <h4 class="modal__subtitle mono">Sorotan Teknis &amp; Kontribusi</h4>
+        <ul class="timeline-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal__section">
+        <h4 class="modal__subtitle mono">Teknologi yang Digunakan</h4>
+        <div class="tag-row" id="modalTags"></div>
+      </div>
+
+      <div class="modal__section" id="modalDocsSection">
+        <h4 class="modal__subtitle mono">Dokumentasi Hasil Proyek</h4>
+        <div class="modal-docs-grid" id="modalDocsGrid"></div>
+      </div>
+
+      <div class="modal__footer">
+        <!-- TODO: ISI LINK_GITHUB_REPO secara dinamis di script.js -->
+        <a href="#contact" class="btn btn--primary" id="modalRepoLink" data-todo-link="Repository Proyek">
+          Lihat Repository
+        </a>
+        <button type="button" class="btn btn--outline" data-modal-close>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX DOKUMENTASI ==================== -->
+  <div
+    class="lightbox"
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog glass-card" role="document">
+      <button
+        type="button"
+        class="modal__close"
+        id="lightboxCloseBtn"
+        aria-label="Tutup tampilan foto dokumentasi"
+        data-lightbox-close
+      >
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img src="" alt="" id="lightboxImage" class="lightbox__img" />
+        <figcaption class="lightbox__meta">
+          <h4 class="lightbox__title" id="lightboxTitle">Judul Dokumentasi</h4>
+          <p class="lightbox__caption" id="lightboxCaption"></p>
+        </figcaption>
+      </figure>
+
+      <div class="lightbox__controls">
+        <button type="button" class="btn btn--small btn--outline" id="lightboxPrevBtn" aria-label="Foto sebelumnya">
+          &larr; Sebelumnya
+        </button>
+        <span class="lightbox__counter mono" id="lightboxCounter">1 / 1</span>
+        <button type="button" class="btn btn--small btn--outline" id="lightboxNextBtn" aria-label="Foto berikutnya">
+          Berikutnya &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast__dot" aria-hidden="true"></span>
+    <span class="toast__message" id="toastMessage"></span>
+  </div>
+
+  <script src="script.js?v=20261214"></script>
+</body>
+</html>

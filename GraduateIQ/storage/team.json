@@ -1,0 +1,18 @@
+[
+    {
+        "name": "Syahrul Gunawan",
+        "nim": "4.31.23.2.20",
+        "program": "S.Tr Teknik Telekomunikasi",
+        "role": "Programer/Developer",
+        "bio": "Perkenalkan, saya salah satu penyusun tugas praktikum Machine Learning dan pengembangan dashboard GraduateIQ.",
+        "photo": "profile_1.jpg"
+    },
+    {
+        "name": "Efraim Raharangga",
+        "nim": "4.31.23.2.06",
+        "program": "S.Tr Teknik Telekomunikasi",
+        "role": "Programer/Developer",
+        "bio": "Saya berpartisipasi dalam pengerjaan tugas praktikum analisis dan prediksi kelulusan mahasiswa bersama tim.",
+        "photo": "profile_2.jpg"
+    }
+]

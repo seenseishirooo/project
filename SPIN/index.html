@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R&S SPINNER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Font Outfit (Lebar & Jelas) & Space Mono (Instrumen) */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Mono:wght@400;700&display=swap');
+        
+        body {
+            background-color: #010614; /* Deep Navy Background */
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            overflow: hidden; 
+            margin: 0;
+            padding: 0;
+        }
+        
+        .tech-font {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Panel Glassmorphism Dashboard */
+        .ev-dashboard-panel {
+            background: linear-gradient(135deg, rgba(11, 29, 66, 0.6) 0%, rgba(2, 11, 30, 0.8) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-top: 4px solid #00f2fe; 
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 242, 254, 0.05);
+            position: relative;
+        }
+
+        .speedometer-bg {
+            position: absolute;
+            right: -20%;
+            top: -50%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 15px dashed rgba(255, 255, 255, 0.03);
+            border-left-color: rgba(0, 242, 254, 0.1);
+            border-bottom-color: transparent;
+            transform: rotate(-45deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Watermark Logo R&S */
+        .gradient-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw; 
+            height: 80vh;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.4) 0%, rgba(0, 91, 159, 0.2) 50%, rgba(0, 242, 254, 0.1) 100%);
+            -webkit-mask-image: url('logo.png');
+            mask-image: url('logo.png');
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #bgCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none; 
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 relative">
+
+    <div class="gradient-watermark"></div>
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="absolute top-12 left-12 z-20 flex items-center gap-6">
+        
+        <div class="w-16 h-16 flex items-center justify-center bg-[#00153D]/60 rounded-xl border border-[#00f2fe]/30 shadow-[0_0_20px_rgba(0,242,254,0.3)] backdrop-blur-md p-2">
+            <img src="logo.png" alt="Company Logo" class="max-w-full max-h-full object-contain" style="filter: drop-shadow(0 0 5px rgba(0,242,254,0.6));" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Rohde_%26_Schwarz_logo.svg/512px-Rohde_%26_Schwarz_logo.svg.png'">
+        </div>
+
+        <div class="border-l border-white/20 pl-6 py-1">
+            <div class="flex items-center gap-3 text-xs font-bold tracking-[0.3em] text-[#00f2fe] tech-font uppercase opacity-80 mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00f2fe] shadow-[0_0_8px_#00f2fe] animate-pulse"></span> 
+                SPINNER SYSTEM
+            </div>
+            <h1 class="text-3xl font-light tracking-[0.15em] text-white drop-shadow-md">
+                R&S <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-[#00f2fe]">SPINNER WHEELS</span>
+            </h1>
+        </div>
+    </div>
+
+    <div class="w-full max-w-[1300px] flex flex-col lg:flex-row items-center justify-between gap-16 mt-20 z-20 p-10">
+        
+        <div class="w-full lg:w-5/12 flex flex-col gap-8">
+            
+            <div class="ev-dashboard-panel rounded-2xl p-10 overflow-hidden group transition-all duration-500 min-h-[220px] flex flex-col justify-center items-center text-center">
+                <div class="speedometer-bg"></div>
+                
+                <span class="text-xs font-bold tracking-[0.3em] text-[#00f2fe] uppercase tech-font block mb-3 relative z-10 w-full">
+                    > Output Station
+                </span>
+                
+                <div id="statusDisplay" class="text-5xl font-black tracking-widest text-white leading-tight transition-all duration-300 relative z-10 drop-shadow-md w-full flex flex-col items-center justify-center break-words px-4">
+                    AWAITING SPIN
+                </div>
+            </div>
+
+            <div class="flex gap-5 w-full">
+                <button id="shuffleBtn" class="w-1/3 py-5 bg-[#00153D]/50 border border-white/20 text-slate-300 font-bold tracking-[0.2em] text-sm rounded-xl hover:border-[#00f2fe] hover:text-[#00f2fe] active:scale-[0.98] transition-all duration-300 uppercase disabled:opacity-40 disabled:cursor-not-allowed backdrop-blur-sm shadow-lg">
+                    Shuffle
+                </button>
+                <button id="spinBtn" class="w-2/3 py-5 bg-gradient-to-r from-[#005B9F] to-[#00f2fe] text-[#010614] font-black tracking-[0.2em] text-xl rounded-xl shadow-[0_0_20px_rgba(0,242,254,0.3)] hover:shadow-[0_0_40px_rgba(0,242,254,0.6)] active:scale-[0.98] transition-all duration-300 uppercase disabled:opacity-40 disabled:cursor-not-allowed">
+                    SPIN
+                </button>
+            </div>
+
+            <div class="flex items-start gap-4 mt-2 opacity-70">
+                <div class="w-1 h-full min-h-[40px] bg-gradient-to-b from-white to-[#00f2fe] rounded-full"></div>
+                <p class="text-[13px] text-slate-300 font-medium tracking-wide leading-relaxed text-left">
+                    WHO'S THE WINNER?.<br> R&S 2026
+                </p>
+            </div>
+        </div>
+
+        <div class="relative flex justify-center items-center w-[580px] h-[580px] -mt-16">
+            
+            <div class="absolute w-[114%] h-[114%] rounded-full border-[20px] border-dashed border-[#0a1738] shadow-[0_0_30px_rgba(0,0,0,0.8)] animate-[spin_45s_linear_infinite]"></div>
+            
+            <div class="absolute w-[105%] h-[105%] rounded-full border-[10px] border-dashed border-[#00f2fe]/40 animate-[spin_25s_linear_infinite_reverse]"></div>
+
+            <div class="absolute w-[100%] h-[100%] rounded-full border-[18px] border-[#020716] shadow-[0_30px_60px_rgba(0,0,0,0.9)] box-border flex justify-center items-center">
+                <div class="absolute w-[98%] h-[98%] rounded-full border-[2px] border-[#00f2fe]/20"></div>
+            </div>
+            
+            <div class="absolute -top-4 z-30 flex flex-col items-center drop-shadow-[0_0_20px_rgba(0,242,254,0.8)]">
+                <div class="w-8 h-8 bg-[#00f2fe] rotate-45 rounded-sm border-4 border-[#010614]"></div>
+                <div class="w-1.5 h-8 bg-[#00f2fe] rounded-b-full relative -mt-2"></div>
+            </div>
+
+            <div class="relative rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)] border-[10px] border-[#08173d]">
+                <canvas id="wheelCanvas" width="480" height="480" class="rounded-full bg-[#010614] block"></canvas>
+                
+                <div class="absolute inset-0 m-auto w-24 h-24 bg-[#010614] rounded-full border-[6px] border-[#08173d] shadow-[0_0_30px_rgba(0,0,0,0.9)] z-20 flex items-center justify-center">
+                    <div class="w-14 h-14 bg-[#0a1738] rounded-full border-[3px] border-[#00f2fe]/50 flex items-center justify-center">
+                        <div class="w-4 h-4 rounded-full bg-[#00f2fe] shadow-[0_0_15px_#00f2fe] animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. ANIMASI BACKGROUND (SINUS & SPEKTRUM)
+        // ==========================================
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let time = 0;
+        
+        function resizeCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawBackgroundAnimations() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            
+            const numBars = Math.floor(bgCanvas.width / 18);
+            const barWidth = bgCanvas.width / numBars;
+            
+            for(let i = 0; i < numBars; i++) {
+                let noise = Math.sin(i * 0.1 + time * 1.5) * Math.cos(i * 0.05 - time) * 40;
+                let height = 30 + Math.abs(noise);
+                if (Math.random() > 0.98) height += 70; 
+                
+                let x = i * barWidth;
+                let y = bgCanvas.height - height;
+                
+                bgCtx.fillStyle = 'rgba(0, 242, 254, 0.04)'; 
+                bgCtx.fillRect(x + 2, y, barWidth - 4, height);
+                bgCtx.fillStyle = 'rgba(0, 242, 254, 0.3)'; 
+                bgCtx.fillRect(x + 2, y, barWidth - 4, 2);
+            }
+
+            bgCtx.lineWidth = 1.5;
+            bgCtx.beginPath();
+            bgCtx.strokeStyle = 'rgba(0, 242, 254, 0.15)';
+            for(let x = 0; x < bgCanvas.width; x += 5) {
+                let y = (bgCanvas.height / 2) + Math.sin((x * 0.003) + time) * 150;
+                bgCtx.lineTo(x, y);
+            }
+            bgCtx.stroke();
+
+            bgCtx.beginPath();
+            bgCtx.strokeStyle = 'rgba(0, 91, 159, 0.25)';
+            for(let x = 0; x < bgCanvas.width; x += 5) {
+                let y = (bgCanvas.height / 2) + Math.sin((x * 0.005) - (time * 1.2)) * 90;
+                bgCtx.lineTo(x, y);
+            }
+            bgCtx.stroke();
+
+            time += 0.02;
+            requestAnimationFrame(drawBackgroundAnimations);
+        }
+        drawBackgroundAnimations();
+
+        // ==========================================
+        // 2. LOGIKA RODA RESPONSIF, SHUFFLE & ELIMINASI
+        // ==========================================
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusDisplay = document.getElementById('statusDisplay');
+        const spinBtn = document.getElementById('spinBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+
+        // Ganti array ini dengan 80 nama kamu
+        let names = [
+  "Febriana Winda Yanti (PT. Dharma Electrindo Manufacturing)",
+  "Antonius Yoan (PT Yamaha Motor R&D Indonesia)",
+  "Zidny Ruhamaa (PT. Dharma Electrindo Manufacturing)",
+  "Mohammad Ilham safari (PT.YAMAHA MOTOR R&D INDONESIA)",
+  "Udi Wisnuaji (Yamaha motor)",
+  "Shakti Eko Winarto (PT. Yamaha Motor R&D Indonesia)",
+  "Kiki Rizky Prasetia (PT Electra Mobilitas Indonesia (ALVA))",
+  "Muhammad Rayhan Rafy (Yamaha Motor R&D Indonesia)",
+  "Irwan Sjafly (Yamaha Motor R&D Indonesia)",
+  "Ahmad Shodiq (PT. SIIX EMS INDONESIA)",
+  "Satria Adinugraha (PT. Electra Mobilitas Indonesia)",
+  "Fachrul Angga Maulana (PT. Electra Mobilitas Indonesia)",
+  "Singgih Budhi setyo (Astra Otoparts)",
+  "Hasyim Halim Abdurrahman (PT Yamaha Motor R&D Indonesia)",
+  "Betrica Putri Taharsya (BYD)",
+  "Syafiq Maulana (PT. Yamaha Motor R&D Indonesia)",
+  "Tiyo Budiawan (PT. Yamaha Indonesia Motor)",
+  "Miftah Adiguna (Indonesia Digital Test House)",
+  "Iqbal Maulana (KNKT)",
+  "Muhammad Luthfi Ramadhan (BP2KOMDIGI)",
+  "Wisnu Hariadi (KOMITE NASIONAL KESELAMATAN)",
+  "andi noegroho (PT Cipta Mandiri Wirasakti)",
+  "Frans Lim (PT. Astra Otoparts Tbk)",
+  "Purwo Susanto (PT Yamaha Indonesia motor)",
+  "Chumindar Eri Yulianto (PT. Yamaha Indonesia Motor)",
+  "Eka Wulan (PT Carsurin Tbk)",
+  "Neni Januari (VTCC)",
+  "shu xiong (PT.sokonindo automobile)",
+  "lyan rudi Santoso (BPLJSKB)",
+  "AZIZ BASYARI (VTCC)",
+  "Resna Hardianto (VTCC)",
+  "Danang Sulistyawan (BPLJSKB)",
+  "Wahana Aris Munandar (BPLJSKB)",
+  "SINGGIH SUBEKTI (BPLJSKB)",
+  "Nur Ashari (BPLJSKB)",
+  "Era Purwanto (Politeknik Elektronika Negeri Surabaya)",
+  "Gilang Adi Winahyu (PT.SGMW Motor Indonesia)",
+  "Shinji Aulia Kimura (PT. Astra Honda Motor)",
+  "Heppy Nurdiawan (PT. Astra Honda Motor)",
+  "Herriyadi (PT. Astra Honda Motor)",
+  "Ferda Saepulah (PT. Astra Honda Motor)",
+  "Rizal Wajdy (BPLJSKB)",
+  "Ilham Isa (PT. Berdikari Cipta Sejahtera)",
+  "Hendra R.B (VTCC)",
+  "Andhika W (VTCC)",
+  "Nur Ali Irawan (VTCC)",
+  "E.Kosasih (Dit. Sarana KTJ)",
+  "Faisal Aditya (Hyundai)",
+  "M. Alfarabi (IDTH)",
+  "M. Ardy Firmansyah (BPLJSKB)",
+  "Aninda (BPLJSKB)",
+  "Fathur (PT. YMRID)",
+  "Bagus AW (PT AHM)",
+  "Dwi Bagus (BPLJSKB)",
+  "Anggie Melani (BPLJSKB)",
+  "Cut Aisyah (BPLJSKB)",
+  "Igusti Ngurah Agung (ESDM)",
+  "syubhan (ESDM)",
+  "Bondan Suwandi (BRIN TEAM)",
+  "Hutomo Wahyu Nugroho (BRIN TEAM)",
+  "Moh. Alma Samudro (BRIN TEAM)",
+  "Ahmad Sahid (BRIN TEAM)",
+  "Berlyan Ramadhanti (BPLJSKB)",
+  "Syamsul Arifin (Yamaha Motor R&D)",
+  "Ilham Isa (PT. Berdikari Cipta Sejahtera)",
+  "Adnan Afif Alaudin"
+];
+        
+        const colors = ["#040c1f", "#08173d", "#0c235c", "#08173d"];
+
+        let currentAngle = 0;
+        let spinVelocity = 0;
+        let isSpinning = false;
+        const friction = 0.985; 
+        let pendingWinnerIndex = -1;
+
+        function drawWheel() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (names.length === 0) return;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = canvas.width / 2;
+            const sliceAngle = (2 * Math.PI) / names.length;
+
+            // STATUS KEPADATAN ARRAY
+            const isVeryDense = names.length > 35; 
+            const isDense = names.length > 12 && names.length <= 35;
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(currentAngle);
+
+            for (let i = 0; i < names.length; i++) {
+                // Potongan Slice
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, i * sliceAngle, (i + 1) * sliceAngle);
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+
+                // DYNAMIC SPOKES THICKNESS (Garis Pembatas)
+                ctx.lineWidth = isVeryDense ? 0.5 : (isDense ? 2 : 10);
+                ctx.strokeStyle = "#010614";
+                ctx.stroke();
+
+                ctx.lineWidth = isVeryDense ? 0.2 : 1;
+                ctx.strokeStyle = "rgba(0, 242, 254, 0.4)";
+                ctx.stroke();
+
+                // Teks Nama
+                ctx.save();
+                ctx.rotate(i * sliceAngle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#ffffff";
+                
+                let textStr = names[i].toUpperCase();
+                let textXPos = radius - 30; // Posisi mepet ke ring luar
+
+                if (isVeryDense) {
+                    // MODE SANGAT PADAT (80 nama)
+                    ctx.font = "600 7px 'Outfit', sans-serif";
+                    ctx.letterSpacing = "0.5px";
+                    // Singkat nama jika terlalu panjang agar tidak numpuk di tengah
+                    let displayStr = textStr.length > 18 ? textStr.substring(0, 18) + ".." : textStr;
+                    ctx.fillText(displayStr, textXPos, 0, radius - 80);
+                } 
+                else if (isDense) {
+                    // MODE MENENGAH (13 - 35 nama)
+                    ctx.font = "700 11px 'Outfit', sans-serif";
+                    ctx.letterSpacing = "1px";
+                    let displayStr = textStr.length > 20 ? textStr.substring(0, 20) + ".." : textStr;
+                    ctx.fillText(displayStr, textXPos, 0, radius - 90);
+                } 
+                else {
+                    // MODE SEDIKIT (<= 12 nama) -> Multi-line logic tetap aktif
+                    let words = textStr.split(' ');
+                    let maxTextWidth = radius - 110; 
+                    textXPos = radius - 40; 
+
+                    if (words.length >= 3) {
+                        ctx.font = "800 13px 'Outfit', sans-serif";
+                        ctx.letterSpacing = "1px";
+                        let midIndex = Math.ceil(words.length / 2);
+                        let line1 = words.slice(0, midIndex).join(' ');
+                        let line2 = words.slice(midIndex).join(' ');
+                        ctx.fillText(line1, textXPos, -10, maxTextWidth);
+                        ctx.fillText(line2, textXPos, 10, maxTextWidth);
+                    } 
+                    else if (words.length === 2 && textStr.length > 12) {
+                        ctx.font = "800 15px 'Outfit', sans-serif";
+                        ctx.letterSpacing = "1px";
+                        ctx.fillText(words[0], textXPos, -11, maxTextWidth);
+                        ctx.fillText(words[1], textXPos, 11, maxTextWidth);
+                    } 
+                    else {
+                        let fontSize = textStr.length > 10 ? 16 : 22;
+                        ctx.font = `800 ${fontSize}px 'Outfit', sans-serif`;
+                        ctx.letterSpacing = "2px";
+                        ctx.fillText(textStr, textXPos, 0, maxTextWidth);
+                    }
+                }
+                ctx.restore();
+            }
+
+            // Inner Ring Overlay
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 0.45, 0, 2 * Math.PI);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "rgba(0, 242, 254, 0.1)";
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function animateWheel() {
+            if (!isSpinning) return;
+            currentAngle += spinVelocity;
+            spinVelocity *= friction; 
+
+            if (spinVelocity < 0.001) {
+                isSpinning = false;
+                spinVelocity = 0;
+                evaluateWinner();
+                return;
+            }
+            drawWheel();
+            requestAnimationFrame(animateWheel);
+        }
+
+        function evaluateWinner() {
+            const sliceAngle = (2 * Math.PI) / names.length;
+            const normalizedAngle = currentAngle % (2 * Math.PI);
+            const pointerAngle = (1.5 * Math.PI - normalizedAngle + 2 * Math.PI) % (2 * Math.PI);
+            
+            pendingWinnerIndex = Math.floor(pointerAngle / sliceAngle);
+            const winnerName = names[pendingWinnerIndex]; // Selalu ambil nama asli lengkapnya dari Array
+
+            statusDisplay.innerHTML = `<span class="text-[#00f2fe] text-lg tech-font tracking-[0.2em] font-bold block mb-3">> WINNER LOCKED</span><div class="w-full text-center break-words px-4 leading-tight">${winnerName.toUpperCase()}</div>`;
+            
+            spinBtn.disabled = false;
+            shuffleBtn.disabled = false;
+        }
+
+        function processPendingElimination() {
+            if (pendingWinnerIndex !== -1) {
+                names.splice(pendingWinnerIndex, 1);
+                pendingWinnerIndex = -1; 
+            }
+        }
+
+        shuffleBtn.addEventListener('click', () => {
+            if (isSpinning || names.length === 0) return;
+            processPendingElimination();
+            
+            if (names.length === 0) {
+                statusDisplay.innerHTML = "DATABASE EMPTY";
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+
+            for (let i = names.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [names[i], names[j]] = [names[j], names[i]];
+            }
+
+            currentAngle = 0;
+            statusDisplay.innerHTML = "SYSTEM SHUFFLED";
+            drawWheel();
+        });
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning || names.length === 0) return;
+            processPendingElimination();
+
+            if (names.length === 0) {
+                statusDisplay.innerHTML = "DATABASE EMPTY";
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                return;
+            }
+
+            isSpinning = true;
+            spinBtn.disabled = true;
+            shuffleBtn.disabled = true;
+            statusDisplay.innerHTML = "SPINNING SYSTEM...";
+            
+            drawWheel(); 
+            spinVelocity = Math.random() * 0.35 + 0.45; 
+            animateWheel();
+        });
+
+        document.fonts.ready.then(() => {
+            drawWheel();
+        });
+    </script>
+</body>
+</html>

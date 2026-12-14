@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-labelledby="avatarTitle avatarDesc">
+  <title id="avatarTitle">Placeholder Foto Profil Syahrul Gunawan</title>
+  <desc id="avatarDesc">Ilustrasi placeholder bertema Deep Navy dengan inisial SG dan pola gelombang RF</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A192F" />
+      <stop offset="100%" stop-color="#112240" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="480" fill="url(#bgGrad)" />
+  <g opacity="0.14" stroke="#38BDF8" fill="none" stroke-width="1.2">
+    <circle cx="200" cy="185" r="90" />
+    <circle cx="200" cy="185" r="135" stroke-dasharray="6 6" />
+    <circle cx="200" cy="185" r="180" />
+    <path d="M20 390 Q 95 340, 170 390 T 320 390 T 400 390" stroke-width="1.8" />
+    <path d="M0 415 Q 85 375, 165 415 T 330 415 T 400 415" stroke="#D4AF37" stroke-width="1.4" />
+  </g>
+  <circle cx="200" cy="165" r="56" fill="#172A45" stroke="url(#accentGrad)" stroke-width="2.5" />
+  <path d="M110 350 C110 280, 290 280, 290 350 L290 385 L110 385 Z" fill="#172A45" stroke="url(#accentGrad)" stroke-width="2" />
+  <text x="200" y="182" text-anchor="middle" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="3">SG</text>
+  <text x="200" y="438" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="13" letter-spacing="1.5">GANTI DENGAN assets/profile.jpg</text>
+</svg>

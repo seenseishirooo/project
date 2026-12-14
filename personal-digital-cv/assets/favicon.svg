@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RF &amp; Software Emblem">
+  <defs>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F294A" />
+      <stop offset="100%" stop-color="#071426" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#coreGrad)" stroke="url(#rimGrad)" stroke-width="3" />
+  <!-- Signal Pulse & Broadcast Arcs -->
+  <path d="M18 19a20 20 0 0 1 28 0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+  <path d="M23 25a13 13 0 0 1 18 0" fill="none" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Waveform / SG Pulse -->
+  <path d="M12 40h10l5-10 6 18 5-13 4 5h10" fill="none" stroke="url(#rimGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Center RF Node -->
+  <circle cx="32" cy="29" r="3.4" fill="#F8FAFC" stroke="#38BDF8" stroke-width="1.5" />
+</svg>
